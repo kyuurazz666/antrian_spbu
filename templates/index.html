@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulasi Antrean SPBU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>⛽ Simulasi Antrean SPBU</h1>
+    <p>Discrete Event Simulation - SimPy</p>
+</header>
+
+<section class="panel">
+    <h2>⚙ Parameter Simulasi</h2>
+
+    <div class="grid">
+        <div class="input-group">
+            <label>Waktu Simulasi (menit)</label>
+            <input type="number" id="sim_time" value="1000">
+            <small>Durasi total simulasi berjalan dalam satuan menit.</small>
+        </div>
+
+        <div class="input-group">
+            <label>Jarak Kedatangan Minimum</label>
+            <input type="number" id="min_arrival" value="2">
+            <small>Waktu tercepat kendaraan datang ke SPBU.</small>
+        </div>
+
+        <div class="input-group">
+            <label>Jarak Kedatangan Maksimum</label>
+            <input type="number" id="max_arrival" value="6">
+            <small>Waktu terlama antar kedatangan kendaraan.</small>
+        </div>
+
+        <div class="input-group">
+            <label>Waktu Pelayanan Minimum</label>
+            <input type="number" id="min_service" value="3">
+            <small>Durasi pengisian BBM tercepat (menit).</small>
+        </div>
+
+        <div class="input-group">
+            <label>Waktu Pelayanan Maksimum</label>
+            <input type="number" id="max_service" value="7">
+            <small>Durasi pengisian BBM terlama (menit).</small>
+        </div>
+
+        <div class="input-group">
+            <label>Jumlah Pompa BBM</label>
+            <input type="number" id="pumps" value="2">
+            <small>Jumlah fasilitas layanan yang tersedia.</small>
+        </div>
+    </div>
+
+    <button id="runBtn">▶ Jalankan Simulasi</button>
+</section>
+
+
+<section class="result">
+    <div class="cards">
+        <div class="card" id="avg_wait">-</div>
+        <div class="card" id="max_wait">-</div>
+        <div class="card" id="avg_system">-</div>
+        <div class="card" id="total_vehicle">-</div>
+    </div>
+
+    <canvas id="chart"></canvas>
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
